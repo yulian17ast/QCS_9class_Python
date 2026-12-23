@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Логика и Python: новогодний марафон, 9 класс</title>
+<meta name="claude:search" content="Новогодний онлайн-тренажёр для 9 класса по логике и Python: логические операции and, or, not, таблицы истинности, логические элементы компьютера (И, ИЛИ, НЕ, XOR, полусумматор), логические схемы, биты и вероятность с модулем random, а также первый шаг к спискам. Теория, рамки «Запиши в тетрадь», 50 задач трёх уровней с автопроверкой и подсказками. Тёмно-зелёная еловая тема со снегом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c2a20;--bg2:#103628;--panel:#143f2f;--line:#22573f;--ink:#f3fbf6;--mute:#b6d6c4;--red:#ff4d5a;--gold:#ffd166;--snow:#ffffff;--ok:#59e39a;--code:#081d16}
+:root[data-theme=light]{color-scheme:light;--bg:#f2f8f4;--bg2:#e4f1e9;--panel:#ffffff;--line:#cfe3d7;--ink:#0d2a1f;--mute:#4c6b5c;--red:#d62839;--gold:#a87400;--ok:#0f8a4f;--code:#0b2219}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0;font-weight:800}
+code{font-family:"JetBrains Mono",monospace;font-size:.92em;background:color-mix(in srgb,var(--ink) 12%,transparent);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+button{font:600 16px Rubik,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+button.ok{background:var(--ok);border-color:var(--ok);color:#06261a}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.garland{height:34px;background:linear-gradient(var(--bg2),var(--bg));position:relative;overflow:hidden}
+.garland::before{content:"";position:absolute;left:0;right:0;top:-18px;height:30px;border-bottom:2px solid #335c45;border-radius:0 0 50% 50%/0 0 100% 100%}
+.garland span{position:absolute;top:10px;width:12px;height:18px;border-radius:50%;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+.top{background:var(--bg2);padding:18px 0 22px;border-bottom:2px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.top h1{font-size:clamp(28px,4.6vw,46px)}
+.top h1 span{color:var(--red)}
+.top p{color:var(--mute);max-width:62ch;margin:10px 0}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.who input{font:16px Rubik;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;flex:1 1 200px}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.bar{flex:1 1 220px;height:16px;border-radius:99px;background:var(--bg);border:2px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--red) 0 12px,#fff 12px 20px);transition:width .5s}
+.stars{font:800 22px Rubik;color:var(--gold)}
+.tree{display:grid;place-items:center}
+.tree svg{width:min(100%,340px);height:auto}
+@media(max-width:820px){.top .wrap{grid-template-columns:1fr}.tree{display:none}}
+</style>
+<div class="garland" aria-hidden="true" id="garland"></div>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>Логика и Python: <span>новогодний марафон</span></h1>
+      <p>Программирование, 9 класс. Повтори всё, что мы прошли во 2 четверти: логические операции, таблицы истинности, логические элементы, схемы, биты и вероятность. Здесь есть теория простыми словами, рамки «Запиши в тетрадь» и <b>50 задач</b> с автопроверкой: одни решаешь кодом на Python, в других выбираешь ответ. Начни с лёгких ⭐, потом переходи к средним ⭐⭐ и сложным ⭐⭐⭐. Если не получается — открой подсказку.</p>
+      <div class="who"><input id="sname" placeholder="Фамилия и имя" maxlength="40" autocomplete="off" aria-label="Фамилия и имя"><input id="sclass" placeholder="Класс" maxlength="6" style="flex:0 1 110px" autocomplete="off" aria-label="Класс"></div>
+      <div class="prog"><span class="stars" id="score">0 / 50 ★</span><div class="bar"><i id="barfill"></i></div><button id="copyres">Результат для учителя</button></div>
+    </div>
+    <div class="tree" aria-hidden="true">
+      <svg viewBox="0 0 220 230">
+        <polygon points="110,10 116,26 133,26 119,36 124,52 110,42 96,52 101,36 87,26 104,26" fill="#ffd166"/>
+        <polygon points="110,40 160,110 60,110" fill="#2e8b57"/><polygon points="110,80 175,160 45,160" fill="#26784a"/><polygon points="110,120 190,210 30,210" fill="#1f6a40"/>
+        <rect x="100" y="210" width="20" height="16" fill="#7a4a2a"/>
+        <g font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#fff"><text x="92" y="100">and</text><text x="80" y="150">or</text><text x="122" y="142">not</text><text x="70" y="196">True</text><text x="128" y="190">1 0</text></g>
+        <g><circle cx="80" cy="104" r="6" fill="#ff4d5a"/><circle cx="140" cy="100" r="6" fill="#ffd166"/><circle cx="66" cy="156" r="6" fill="#59c3ff"/><circle cx="158" cy="152" r="6" fill="#ff4d5a"/><circle cx="52" cy="204" r="6" fill="#ffd166"/><circle cx="170" cy="200" r="6" fill="#59c3ff"/><circle cx="112" cy="170" r="6" fill="#fff"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;padding:22px 0 40px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+nav.topics{position:sticky;top:12px;align-self:start;display:grid;gap:6px}
+@media(max-width:900px){nav.topics{position:static;display:flex;overflow-x:auto;padding-bottom:6px}nav.topics button{flex:none}}
+nav.topics button{text-align:left;display:flex;justify-content:space-between;gap:8px;align-items:center;height:auto;padding:8px 12px;font-weight:500}
+nav.topics button.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--panel))}
+nav.topics small{color:var(--gold);font-weight:700;white-space:nowrap}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px}
+.theory h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:10px}
+.theory p{margin:8px 0}
+.theory pre,.task pre{background:var(--code);color:#e8fff1;border-radius:12px;padding:12px 14px;font:14.5px/1.5 "JetBrains Mono",monospace;margin:10px 0}
+.note{border:3px dashed var(--gold);border-radius:14px;padding:12px 16px 12px;margin:16px 0;background:color-mix(in srgb,var(--gold) 9%,transparent);position:relative}
+.note b.t{position:absolute;top:-14px;left:14px;background:var(--panel);padding:0 8px;color:var(--gold);font-size:15px}
+.note ul{margin:6px 0 0;padding-left:20px}
+.use{background:color-mix(in srgb,var(--ok) 12%,transparent);border-left:5px solid var(--ok);border-radius:10px;padding:10px 14px;margin:12px 0}
+.oops{background:color-mix(in srgb,var(--red) 12%,transparent);border-left:5px solid var(--red);border-radius:10px;padding:10px 14px;margin:12px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px;align-items:center}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<div class="wrap layout">
+  <nav class="topics" id="topics" aria-label="Темы"></nav>
+  <main>
+    <section class="card theory" id="theory"></section>
+    <div class="filters" id="filters"><b>Задачи:</b>
+      <button data-f="0" class="on">Все</button><button data-f="1">⭐ Лёгкие</button><button data-f="2">⭐⭐ Средние</button><button data-f="3">⭐⭐⭐ Сложные</button>
+    </div>
+    <div id="tasks"></div>
+  </main>
+</div>
+
+<style>
+.task{margin-bottom:14px}
+.task>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:space-between;font-weight:700;font-size:18px}
+.task>summary::-webkit-details-marker{display:none}
+.task .lv{color:var(--gold);font-size:14px;white-space:nowrap}
+.task.done>summary .nm::after{content:" ✔";color:var(--ok)}
+.task .txt{margin:10px 0}
+textarea.code{width:100%;min-height:180px;resize:vertical;font:15px/1.5 "JetBrains Mono",monospace;background:var(--code);color:#e8fff1;border:2px solid var(--line);border-radius:12px;padding:12px;tab-size:4;white-space:pre}
+.inp{display:grid;gap:4px;margin-top:8px;font-size:14px;color:var(--mute)}
+.inp textarea{font:14px/1.4 "JetBrains Mono",monospace;min-height:54px;background:var(--code);color:#e8fff1;border:2px solid var(--line);border-radius:10px;padding:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.out{font:14px/1.45 "JetBrains Mono",monospace;background:#04130d;color:#cfffe3;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;min-height:40px}
+.out.err{color:#ffb4bb}.out.good{color:var(--ok)}
+.hint{border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.hint b{color:var(--gold)}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opts button{text-align:left;font-family:"JetBrains Mono",monospace;height:auto;padding:8px 14px;white-space:pre-line}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--panel))}
+.opts button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 20%,var(--panel))}
+.navrow{display:flex;justify-content:space-between;gap:8px;margin-top:20px;flex-wrap:wrap}
+</style>
+
+<style>
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.layout,.top{position:relative;z-index:1}
+.toast{position:fixed;left:50%;top:18%;transform:translate(-50%,-50%) scale(.7);opacity:0;pointer-events:none;z-index:50;text-align:center;transition:.3s}
+.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.toast .big{font-size:96px;color:var(--gold);text-shadow:0 0 30px rgba(255,209,102,.8)}
+.toast .msg{background:var(--panel);border:2px solid var(--gold);border-radius:14px;padding:10px 16px;font-weight:700;font-size:20px}
+footer{position:relative;z-index:1;color:var(--mute);font-size:14px;padding:0 18px 30px}
+</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="toast" id="toast" aria-live="polite"><div class="big">★</div><div class="msg" id="tmsg"></div></div>
+<footer class="wrap">Прогресс сохраняется в этом браузере. Python работает прямо на странице — ничего устанавливать не нужно. Чтобы показать результат учителю, нажми «Результат для учителя» и отправь текст.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pre = s => `<pre>${esc(s)}</pre>`;
+const note = items => `<div class="note"><b class="t">✍ Запиши в тетрадь</b><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul></div>`;
+const use = s => `<div class="use"><b>Где применять:</b> ${s}</div>`;
+const oops = s => `<div class="oops"><b>Частые ошибки:</b> ${s}</div>`;
+const FILES = {'gifts.txt': 'Шарик\nГирлянда\nЗвезда\nСнежинка\n', 'prices.txt': 'Торт 3500\nЧай 800\nСок 650\n', 'order.txt': 'Ручка 150 4\nТетрадь 300 5\nРюкзак 9000 1\n'};
+const L = (...a) => a.join('\n');
+const range = (a, b, s = 1) => { const r = []; for (let i = a; s > 0 ? i < b : i > b; i += s) r.push(i); return r; };
+
+/* ===================== TOPICS: theory + tasks ===================== */
+/* ---------- SVG helpers for logic gates and schemes ---------- */
+const GW = 50, GH = 60;
+function gate(x, y, lab, inv){
+  return `<rect x="${x}" y="${y}" width="${GW}" height="${GH}" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/>` +
+    `<text x="${x + 25}" y="${y + 37}" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${lab}</text>` +
+    (inv ? `<circle cx="${x + GW + 6}" cy="${y + 30}" r="6" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/>` : '');
+}
+const wire = pts => `<polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2.5"/>`;
+const lbl = (x, y, t, c) => `<text x="${x}" y="${y}" font-size="17" font-weight="700" fill="${c || 'var(--gold)'}" font-family="JetBrains Mono">${t}</text>`;
+const svg = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" style="width:min(100%,${w * 1.25}px);height:auto;display:block;margin:10px 0;color:var(--ink)" font-family="Rubik" role="img" aria-label="логическая схема">${body}</svg>`;
+/* single gate pictures for theory */
+const g2 = (lab, inv, name) => svg(170, 90, lbl(4, 30, 'A') + lbl(4, 70, 'B') + wire('20,25 60,25') + wire('20,65 60,65') + gate(60, 15, lab, inv) + wire(`${inv ? 122 : 110},45 150,45`) + lbl(152, 50, 'F') + `<text x="85" y="88" text-anchor="middle" font-size="12" fill="var(--mute)">${name}</text>`);
+const g1 = svg(170, 90, lbl(4, 50, 'A') + wire('20,45 60,45') + gate(60, 15, '1', true) + wire('122,45 150,45') + lbl(152, 50, 'F') + `<text x="85" y="88" text-anchor="middle" font-size="12" fill="var(--mute)">НЕ (инверсия)</text>`);
+const gatesRow = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">${g2('&', false, 'И (конъюнкция)')}${g2('1', false, 'ИЛИ (дизъюнкция)')}${g1}${g2('=1', false, 'Исключающее ИЛИ')}${g2('&', true, 'И-НЕ')}${g2('1', true, 'ИЛИ-НЕ')}</div>`;
+/* schemes */
+const S1 = svg(310, 110, lbl(4, 30, 'A') + lbl(4, 60, 'B') + lbl(4, 90, 'C') + wire('22,25 80,25') + wire('22,55 80,55') + gate(80, 10, '&') + wire('130,40 165,40 165,55 200,55') + wire('22,85 200,85') + gate(200, 40, '1') + wire('250,70 285,70') + lbl(288, 75, 'F'));
+const S2 = svg(300, 80, lbl(4, 30, 'A') + lbl(4, 60, 'B') + wire('22,25 80,25') + wire('22,55 80,55') + gate(80, 10, '1') + wire('130,40 180,40') + gate(180, 10, '1', true) + wire('242,40 275,40') + lbl(278, 45, 'F'));
+const S3 = svg(320, 150, lbl(4, 30, 'A') + lbl(4, 60, 'B') + lbl(4, 115, 'C') + wire('22,25 80,25') + wire('22,55 80,55') + gate(80, 10, '&') + wire('22,110 80,110') + gate(80, 80, '1', true) + wire('130,40 165,40 165,55 210,55') + wire('142,110 180,110 180,85 210,85') + gate(210, 40, '1') + wire('260,70 295,70') + lbl(298, 75, 'F'));
+const S4x = svg(320, 150, lbl(4, 35, 'A') + lbl(4, 85, 'B') + lbl(4, 125, 'C') + wire('22,30 80,30') + gate(80, 0, '1', true) + wire('22,80 60,80 60,85 80,85') + wire('22,120 60,120 60,115 80,115') + gate(80, 70, '1') + wire('142,30 200,30 200,55 220,55') + wire('130,100 200,100 200,85 220,85') + gate(220, 40, '&') + wire('270,70 300,70') + lbl(302, 75, 'F'));
+
+/* ---------- checkers for random tasks ---------- */
+const ints = s => s.trim().split(/\s+/).filter(Boolean).map(Number);
+
+const T = [
+{id:'ops', name:'Логические операции', theory:`<h2>Логические операции в Python</h2>
+<p><b>Логическое выражение</b> — это выражение, которое может быть только <b>истинным</b> (<code>True</code>, 1) или <b>ложным</b> (<code>False</code>, 0). Например, <code>5 &gt; 3</code> — это <code>True</code>, а <code>2 == 7</code> — <code>False</code>.</p>
+<p>Простые выражения соединяют логическими операциями:</p>
+<table style="border-collapse:collapse;margin:8px 0">${[['Операция','Python','Математика','Когда истинно'],['И (конъюнкция)','and','A ∧ B','оба условия истинны'],['ИЛИ (дизъюнкция)','or','A ∨ B','хотя бы одно истинно'],['НЕ (инверсия)','not','¬A','меняет значение на противоположное']].map((r,i) => `<tr>${r.map(x => `<${i?'td':'th'} style="border:2px solid var(--line);padding:4px 10px">${x}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>
+${pre(L('age = 13', 'print(age >= 12 and age <= 15)  # True', 'print(age < 10 or age > 18)     # False', 'print(not age == 13)            # False', 'print(10 <= age <= 99)          # двойное сравнение: True'))}
+<p><b>Порядок выполнения:</b> сначала сравнения, затем <code>not</code>, потом <code>and</code>, и в самом конце <code>or</code>. Скобки меняют порядок.</p>
+${pre(L('print(True or False and False)    # True: сначала and, потом or', 'print((True or False) and False)  # False: скобки первыми'))}
+${note(['<code>and</code> — И: истина, только если ВСЁ истинно', '<code>or</code> — ИЛИ: истина, если ХОТЯ БЫ ОДНО истинно', '<code>not</code> — НЕ: переворачивает значение', 'Порядок: сравнения → not → and → or; скобки — первыми', 'True = 1, False = 0'])}
+${use('проверка пароля и логина, фильтры в интернет-магазине («цена до 5000 И есть в наличии»), условия в играх («жизни > 0 И не время вышло»).')}
+${oops('писать <code>=</code> вместо <code>==</code>; забывать про порядок: <code>and</code> выполняется раньше <code>or</code>.')}`,
+tasks:[
+ {lv:1, mc:true, nm:'Истина или ложь (and)', tx:'Что выведет программа?', code:'print(True and False)', opts:['True','False','1','Ошибка'], right:1, h:['and истинно, только если оба значения истинны.', 'Одно значение ложно, значит результат False.']},
+ {lv:1, mc:true, nm:'Операция not', tx:'Что выведет программа?', code:'print(not (5 > 3))', opts:['True','False','5','3'], right:1, h:['Сначала посчитай скобки: 5 > 3 — это True.', 'not True = False.']},
+ {lv:2, mc:true, nm:'Порядок операций', tx:'Что выведет программа?', code:'print(True or False and False)', opts:['True','False'], right:0, h:['and выполняется раньше or.', 'False and False = False, затем True or False = True.']},
+ {lv:2, mc:true, nm:'Подходящее выражение', tx:'Переменная <code>x = 7</code>. Какое выражение истинно?', opts:['x > 5 and x < 10','x > 10 or x < 0','not x == 7','x < 5 and x > 3'], right:0, h:['Подставь 7 в каждое выражение.', '7 > 5 — True, 7 < 10 — True, True and True = True.']},
+ {lv:1, nm:'Двузначное число', tx:'Введи целое число. Выведи <code>True</code>, если оно двузначное (от 10 до 99), иначе <code>False</code>.', st:'n = int(input())\n', tests:[['45','True'],['7','False'],['100','False'],['10','True']], h:['Можно записать двойное сравнение.', 'print(10 <= n <= 99)'], sol:'n = int(input())\nprint(10 <= n <= 99)'},
+ {lv:1, nm:'Чётное и положительное', tx:'Введи число. Выведи <code>True</code>, если оно чётное И положительное, иначе <code>False</code>.', st:'n = int(input())\n', tests:[['8','True'],['-4','False'],['7','False']], h:['Чётное: n % 2 == 0. Положительное: n > 0.', 'print(n % 2 == 0 and n > 0)'], sol:'n = int(input())\nprint(n % 2 == 0 and n > 0)'},
+ {lv:2, nm:'Пропуск на каток', tx:'На новогодний каток пускают, если тебе 12 лет или больше ИЛИ ты пришёл со взрослым. Введи возраст (первая строка) и <code>да</code>/<code>нет</code> — есть ли взрослый (вторая строка). Выведи <code>Можно</code> или <code>Нельзя</code>.', st:'age = int(input())\nadult = input()\n', tests:[['13\nнет','Можно'],['9\nда','Можно'],['9\nнет','Нельзя']], h:['Условие: age >= 12 or adult == "да".', 'if age >= 12 or adult == "да":\n    print("Можно")\nelse:\n    print("Нельзя")'], sol:'age = int(input())\nadult = input()\nif age >= 12 or adult == "да":\n    print("Можно")\nelse:\n    print("Нельзя")'},
+ {lv:3, nm:'Високосный год', tx:'Год високосный, если он делится на 4, но не делится на 100, ИЛИ делится на 400. Введи год и выведи <code>Да</code> или <code>Нет</code>.', st:'y = int(input())\n', tests:[['2028','Да'],['2027','Нет'],['1900','Нет'],['2000','Да']], h:['Составь условие из двух частей, соединённых or. Первая часть: y % 4 == 0 and y % 100 != 0.', 'if (y % 4 == 0 and y % 100 != 0) or y % 400 == 0:\n    print("Да")\nelse:\n    print("Нет")'], sol:'y = int(input())\nif (y % 4 == 0 and y % 100 != 0) or y % 400 == 0:\n    print("Да")\nelse:\n    print("Нет")'}]},
+
+{id:'table', name:'Таблицы истинности', theory:`<h2>Построение таблиц истинности</h2>
+<p><b>Таблица истинности</b> показывает значение выражения при всех возможных наборах входных значений.</p>
+<p><b>Сколько строк?</b> Для n переменных — <b>2ⁿ</b> строк: 1 переменная → 2, 2 → 4, 3 → 8.</p>
+<table style="border-collapse:collapse;margin:8px 0;font-family:'JetBrains Mono',monospace">${[['A','B','A ∧ B','A ∨ B','¬A'],['0','0','0','0','1'],['0','1','0','1','1'],['1','0','0','1','0'],['1','1','1','1','0']].map((r,i) => `<tr>${r.map(x => `<${i?'td':'th'} style="border:2px solid var(--line);padding:4px 12px;text-align:center">${x}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>
+<p><b>Алгоритм:</b> 1) посчитай переменные и строки; 2) выпиши наборы по порядку, как двоичные числа: 00, 01, 10, 11; 3) определи порядок действий; 4) добавь столбец для каждого действия; 5) заполни таблицу.</p>
+<p>Python сам строит таблицу с помощью вложенных циклов:</p>
+${pre(L('for a in range(2):', '    for b in range(2):', '        print(a, b, a and b)   # таблица для A и B'))}
+${note(['Число строк = 2ⁿ, n — количество переменных', 'Наборы выписываем по порядку, как двоичные числа: 00, 01, 10, 11', 'Сначала столбцы для промежуточных действий, последний — для всего выражения', 'В Python <code>not a</code> даёт True/False, а <code>int(not a)</code> — 1/0'])}
+${use('проверка правильности логической схемы, поиск ошибки в условии программы, проектирование устройств (светофор, сигнализация).')}
+${oops('пропустить строку набора; выполнить <code>∨</code> раньше <code>∧</code>; перепутать порядок наборов.')}`,
+tasks:[
+ {lv:1, mc:true, nm:'Сколько строк', tx:'Сколько строк (без заголовка) будет в таблице истинности для выражения с 3 переменными A, B, C?', opts:['3','6','8','9'], right:2, h:['Количество строк = 2ⁿ.', '2³ = 8.']},
+ {lv:1, mc:true, nm:'Когда A ∧ B = 1', tx:'При каком наборе выражение A ∧ B равно 1?', opts:['A = 0, B = 0','A = 0, B = 1','A = 1, B = 0','A = 1, B = 1'], right:3, h:['∧ — это И.', 'И истинно, только когда оба равны 1.']},
+ {lv:1, mc:true, nm:'Когда A ∨ B = 0', tx:'При каком наборе выражение A ∨ B равно 0?', opts:['A = 0, B = 0','A = 1, B = 0','A = 0, B = 1','A = 1, B = 1'], right:0, h:['∨ — это ИЛИ.', 'ИЛИ ложно, только когда оба равны 0.']},
+ {lv:2, mc:true, nm:'Столбец функции', tx:'Каким будет последний столбец таблицы для выражения <b>A ∨ ¬B</b> при наборах AB = 00, 01, 10, 11?', opts:['1 0 1 1','0 1 1 1','1 1 0 1','0 0 1 1'], right:0, h:['Сначала найди ¬B для каждой строки: 1 0 1 0.', 'A ∨ ¬B: 0∨1=1, 0∨0=0, 1∨1=1, 1∨0=1 → 1 0 1 1.']},
+ {lv:1, nm:'Таблица для И', tx:'Выведи таблицу истинности для A ∧ B: четыре строки вида <code>a b результат</code>, например <code>0 1 0</code>.', st:'for a in range(2):\n    for b in range(2):\n        ', tests:[['','0 0 0\n0 1 0\n1 0 0\n1 1 1']], h:['Внутри вложенного цикла выведи a, b и a and b.', 'print(a, b, a and b)'], sol:'for a in range(2):\n    for b in range(2):\n        print(a, b, a and b)'},
+ {lv:1, nm:'Таблица для ИЛИ', tx:'Выведи таблицу истинности для A ∨ B в том же формате.', st:'for a in range(2):\n    for b in range(2):\n        ', tests:[['','0 0 0\n0 1 1\n1 0 1\n1 1 1']], h:['Используй or.', 'print(a, b, a or b)'], sol:'for a in range(2):\n    for b in range(2):\n        print(a, b, a or b)'},
+ {lv:2, nm:'Таблица для ¬A ∨ B', tx:'Выведи таблицу истинности для ¬A ∨ B (формат <code>a b результат</code>, результат — 0 или 1).', st:'for a in range(2):\n    for b in range(2):\n        ', tests:[['','0 0 1\n0 1 1\n1 0 0\n1 1 1']], h:['not a даёт True/False, поэтому оберни всё выражение в int().', 'print(a, b, int(not a or b))'], sol:'for a in range(2):\n    for b in range(2):\n        print(a, b, int(not a or b))'},
+ {lv:3, nm:'Три переменные', tx:'Выведи таблицу истинности для (A ∧ B) ∨ C: 8 строк вида <code>a b c результат</code>.', st:'for a in range(2):\n    ', tests:[['', [0,1].flatMap(a => [0,1].flatMap(b => [0,1].map(c => `${a} ${b} ${c} ${(a && b) || c ? 1 : 0}`))).join('\n')]], h:['Нужно три вложенных цикла: по a, по b и по c.', 'for b in range(2):\n        for c in range(2):\n            print(a, b, c, int((a and b) or c))'], sol:'for a in range(2):\n    for b in range(2):\n        for c in range(2):\n            print(a, b, c, int((a and b) or c))'},
+ {lv:3, nm:'Сколько единиц', tx:'Посчитай, в скольких строках таблицы истинности выражение (A ∨ B) ∧ ¬C равно 1, и выведи это число.', st:'count = 0\n', tests:[['','3']], h:['Перебери все наборы тремя циклами и увеличивай count, если выражение истинно.', 'for a in range(2):\n    for b in range(2):\n        for c in range(2):\n            if (a or b) and not c:\n                count += 1\nprint(count)'], sol:'count = 0\nfor a in range(2):\n    for b in range(2):\n        for c in range(2):\n            if (a or b) and not c:\n                count += 1\nprint(count)'}]},
+
+{id:'gates', name:'Логические элементы ПК', theory:`<h2>Логические элементы компьютера</h2>
+<p>Процессор компьютера состоит из миллиардов крошечных <b>логических элементов</b> (вентилей). Каждый элемент получает сигналы 0 или 1 (нет тока / есть ток) и выдаёт результат логической операции.</p>
+${gatesRow}
+<p><b>Исключающее ИЛИ (XOR)</b> даёт 1, когда входы <b>разные</b>. <b>И-НЕ</b> и <b>ИЛИ-НЕ</b> — это И и ИЛИ с инверсией на выходе (кружок на схеме означает НЕ).</p>
+<p>Из элементов строят сумматор — устройство, которое складывает двоичные числа. <b>Полусумматор</b> складывает два бита: сумма S = A XOR B, перенос P = A И B.</p>
+${pre(L('a, b = 1, 1', 'print(a and b)          # И: 1', 'print(a or b)           # ИЛИ: 1', 'print(int(not a))       # НЕ: 0', 'print(int(a != b))      # XOR: 0', 'print(int(not (a and b)))  # И-НЕ: 0'))}
+${note(['И — значок <b>&amp;</b>, ИЛИ — <b>1</b>, НЕ — <b>1</b> с кружком, XOR — <b>=1</b>', 'Кружок на выходе = инверсия (НЕ)', 'XOR = 1, когда входы разные', 'Полусумматор: сумма = A XOR B, перенос = A И B', 'Сигнал есть — 1, сигнала нет — 0'])}
+${use('процессоры, память, калькуляторы, электронные замки и сигнализации — всё собрано из логических элементов.')}`,
+tasks:[
+ {lv:1, mc:true, nm:'Узнай элемент', tx:'Элемент выдаёт 1 только тогда, когда на ВСЕ его входы подана 1. Что это за элемент?', opts:['И','ИЛИ','НЕ','Исключающее ИЛИ'], right:0, h:['Вспомни конъюнкцию.', 'Это элемент И (значок &).']},
+ {lv:1, mc:true, nm:'Инвертор', tx:'Как ещё называют элемент НЕ?', opts:['Дизъюнктор','Инвертор','Сумматор','Конъюнктор'], right:1, h:['Он «переворачивает» сигнал.', 'НЕ = инвертор.']},
+ {lv:2, mc:true, nm:'Исключающее ИЛИ', tx:'Когда элемент «Исключающее ИЛИ» (=1) выдаёт 1?', opts:['Когда оба входа равны 1','Когда оба входа равны 0','Когда входы разные','Всегда'], right:2, h:['XOR «исключает» случай, когда оба входа одинаковые.', 'Результат 1, если входы разные: 0 и 1 или 1 и 0.']},
+ {lv:1, nm:'Элемент И-НЕ', tx:'Введи два бита a и b (каждый на своей строке). Выведи результат элемента И-НЕ (0 или 1).', st:'a = int(input())\nb = int(input())\n', tests:[['1\n1','0'],['1\n0','1'],['0\n0','1']], h:['И-НЕ = НЕ (a И b).', 'print(int(not (a and b)))'], sol:'a = int(input())\nb = int(input())\nprint(int(not (a and b)))'},
+ {lv:2, nm:'Элемент XOR', tx:'Введи два бита a и b. Выведи результат элемента «Исключающее ИЛИ».', st:'a = int(input())\nb = int(input())\n', tests:[['1\n0','1'],['1\n1','0'],['0\n0','0'],['0\n1','1']], h:['Результат 1, когда биты разные: a != b.', 'print(int(a != b))'], sol:'a = int(input())\nb = int(input())\nprint(int(a != b))'},
+ {lv:2, nm:'Элемент ИЛИ-НЕ', tx:'Введи два бита a и b. Выведи результат элемента ИЛИ-НЕ.', st:'a = int(input())\nb = int(input())\n', tests:[['0\n0','1'],['1\n0','0'],['1\n1','0']], h:['ИЛИ-НЕ = НЕ (a ИЛИ b).', 'print(int(not (a or b)))'], sol:'a = int(input())\nb = int(input())\nprint(int(not (a or b)))'},
+ {lv:3, nm:'Полусумматор', tx:'Введи два бита a и b. Выведи через пробел сумму S (a XOR b) и перенос P (a И b). Например, для 1 и 1: <code>0 1</code>.', st:'a = int(input())\nb = int(input())\n', tests:[['1\n1','0 1'],['1\n0','1 0'],['0\n0','0 0']], h:['S = int(a != b), P = a and b.', 'print(int(a != b), a and b)'], sol:'a = int(input())\nb = int(input())\nprint(int(a != b), a and b)'}]},
+
+{id:'scheme', name:'Логические схемы', theory:`<h2>Построение логических схем</h2>
+<p><b>Логическая схема</b> — это соединение логических элементов. По схеме можно записать формулу, и наоборот, по формуле нарисовать схему.</p>
+<p><b>Как читать схему:</b> идём <b>слева направо</b>, от входов к выходу, и записываем, что делает каждый элемент.</p>
+${S1}
+<p>Сначала A и B идут в элемент И: получаем A ∧ B. Затем результат и C идут в ИЛИ. Формула: <b>F = (A ∧ B) ∨ C</b>.</p>
+<p><b>Как построить схему по формуле:</b> 1) определи порядок действий; 2) последнее действие — последний элемент справа; 3) рисуй элементы от входов к выходу; 4) проверь схему по таблице истинности.</p>
+${pre(L('# схема как программа: F = (A и B) или C', 'a, b, c = 1, 0, 1', 'f = int((a and b) or c)', 'print(f)    # 1'))}
+${note(['Схему читаем слева направо: от входов к выходу', 'Каждый элемент = одна операция в формуле', 'Последний элемент справа = последнее действие', 'Количество элементов = количество операций', 'Проверка: таблица истинности схемы и формулы должна совпадать'])}
+${use('проектирование устройств: светофор, кодовый замок, сигнализация, управление «умным домом».')}
+${oops('начинать читать с выхода и путать порядок; забыть, что кружок означает НЕ.')}`,
+tasks:[
+ {lv:1, mc:true, nm:'Формула по схеме 1', tx:`Какой формуле соответствует схема?${S1}`, opts:['(A ∧ B) ∨ C','(A ∨ B) ∧ C','A ∧ (B ∨ C)','A ∨ B ∨ C'], right:0, h:['Первый элемент — &, второй — 1.', 'A и B идут в И, результат и C идут в ИЛИ: (A ∧ B) ∨ C.']},
+ {lv:2, mc:true, nm:'Формула по схеме 2', tx:`Какой формуле соответствует схема?${S2}`, opts:['¬A ∨ B','¬(A ∨ B)','¬A ∧ B','A ∨ ¬B'], right:1, h:['Сначала A и B идут в ИЛИ, затем результат проходит через НЕ.', 'НЕ стоит после ИЛИ, значит инверсия всего: ¬(A ∨ B).']},
+ {lv:2, mc:true, nm:'Значение на выходе', tx:`Что будет на выходе F, если A = 1, B = 0, C = 1?${S3}`, opts:['0','1'], right:0, h:['Формула схемы: (A ∧ B) ∨ ¬C.', 'A ∧ B = 1 ∧ 0 = 0, ¬C = 0, 0 ∨ 0 = 0.']},
+ {lv:2, mc:true, nm:'Сколько элементов', tx:'Сколько логических элементов нужно для схемы <b>F = (A ∧ B) ∨ (¬A ∧ C)</b>?', opts:['3','4','5','2'], right:1, h:['Посчитай операции: ∧, ∨, ¬, ∧.', 'Две операции И, одна ИЛИ и одна НЕ — 4 элемента.']},
+ {lv:1, nm:'Схема в программе', tx:`Введи a, b, c (каждое на своей строке, 0 или 1) и выведи значение на выходе этой схемы:${S3}`, st:'a = int(input())\nb = int(input())\nc = int(input())\n', tests:[['1\n0\n1','0'],['1\n1\n1','1'],['0\n0\n0','1']], h:['Формула: (A ∧ B) ∨ ¬C.', 'print(int((a and b) or not c))'], sol:'a = int(input())\nb = int(input())\nc = int(input())\nprint(int((a and b) or not c))'},
+ {lv:3, nm:'Таблица для схемы', tx:`Запиши формулу этой схемы и выведи её таблицу истинности: 8 строк <code>a b c результат</code>.${S4x}`, st:'for a in range(2):\n    ', tests:[['', [0,1].flatMap(a => [0,1].flatMap(b => [0,1].map(c => `${a} ${b} ${c} ${(!a) && (b || c) ? 1 : 0}`))).join('\n')]], h:['Сверху A проходит через НЕ, снизу B и C идут в ИЛИ, затем оба результата — в И. Формула: ¬A ∧ (B ∨ C).', 'for b in range(2):\n        for c in range(2):\n            print(a, b, c, int(not a and (b or c)))'], sol:'for a in range(2):\n    for b in range(2):\n        for c in range(2):\n            print(a, b, c, int(not a and (b or c)))'},
+ {lv:3, nm:'Сигнализация', tx:'Сигнализация включается (1), если открыта дверь И хозяина нет дома, ИЛИ если разбито окно. Введи три бита: d (дверь открыта), h (хозяин дома), w (окно разбито). Выведи 1 или 0.', st:'d = int(input())\nh = int(input())\nw = int(input())\n', tests:[['1\n0\n0','1'],['1\n1\n0','0'],['0\n1\n1','1'],['0\n0\n0','0']], h:['Формула: (d ∧ ¬h) ∨ w.', 'print(int((d and not h) or w))'], sol:'d = int(input())\nh = int(input())\nw = int(input())\nprint(int((d and not h) or w))'}]},
+
+{id:'prob', name:'Вероятность и биты', theory:`<h2>Логические и вероятностные принципы вычислительных систем</h2>
+<p>Компьютер хранит всё в виде <b>битов</b> — 0 и 1. Один бит — это ответ на вопрос «да или нет». Из битов складываются числа, буквы, картинки и звуки.</p>
+<p><b>Сколько вариантов можно закодировать?</b> i битами — <b>N = 2ⁱ</b> вариантов. Например, 3 бита дают 8 вариантов (000…111). Чтобы закодировать 16 цветов, нужно 4 бита.</p>
+${pre(L('print(bin(10))       # 0b1010 — число 10 в двоичной системе', 'print(bin(10)[2:])   # 1010', 'print(int("1010", 2)) # 10 — обратно в десятичную'))}
+<p><b>Вероятность</b> — это число от 0 до 1, которое показывает, насколько событие возможно: <b>P = m / n</b>, где m — подходящие исходы, n — все исходы. У монеты P(орёл) = 1/2, у кубика P(шестёрка) = 1/6.</p>
+<p>Компьютеры используют вероятность в играх, прогнозе погоды, ИИ и шифровании. Случайные числа в Python даёт модуль <code>random</code>:</p>
+${pre(L('import random', 'print(random.randint(1, 6))      # случайное число от 1 до 6', 'print(random.random())           # дробное от 0 до 1', 'print(random.choice(["А", "Б"]))  # случайный элемент'))}
+${note(['Бит — 0 или 1, наименьшая единица информации', 'i битами можно закодировать N = 2ⁱ вариантов', '<code>bin(n)</code> — в двоичную, <code>int(s, 2)</code> — в десятичную', 'Вероятность P = m / n, от 0 до 1', '<code>random.randint(a, b)</code> — случайное целое от a до b включительно'])}
+${use('игры (выпадение предметов, кубики), моделирование, тестирование программ, шифрование, искусственный интеллект.')}`,
+tasks:[
+ {lv:1, mc:true, nm:'Сколько бит', tx:'Сколько бит нужно, чтобы закодировать 16 разных цветов?', opts:['2','4','8','16'], right:1, h:['Найди i из N = 2ⁱ, где N = 16.', '2⁴ = 16, значит 4 бита.']},
+ {lv:1, mc:true, nm:'Монета', tx:'Какова вероятность выпадения орла при подбрасывании монеты?', opts:['1','0','1/2','1/4'], right:2, h:['Всего 2 исхода, подходит 1.', 'P = 1 / 2.']},
+ {lv:2, mc:true, nm:'Кубик', tx:'Какова вероятность, что на кубике выпадет чётное число?', opts:['1/6','1/3','1/2','2/3'], right:2, h:['Чётные: 2, 4, 6 — это 3 исхода из 6.', 'P = 3 / 6 = 1/2.']},
+ {lv:1, nm:'В двоичную систему', tx:'Введи целое число и выведи его запись в двоичной системе (без <code>0b</code>).', st:'n = int(input())\n', tests:[['10','1010'],['5','101'],['16','10000']], h:['Функция bin() даёт строку с 0b в начале. Срез [2:] уберёт эти два символа.', 'print(bin(n)[2:])'], sol:'n = int(input())\nprint(bin(n)[2:])'},
+ {lv:2, nm:'Сколько бит нужно', tx:'Введи количество вариантов N и выведи наименьшее число бит i, при котором 2ⁱ ≥ N.', st:'N = int(input())\ni = 0\n', tests:[['8','3'],['16','4'],['20','5'],['1','0']], h:['Пока 2 ** i < N, увеличивай i.', 'while 2 ** i < N:\n    i += 1\nprint(i)'], sol:'N = int(input())\ni = 0\nwhile 2 ** i < N:\n    i += 1\nprint(i)'},
+ {lv:2, nm:'Вероятность события', tx:'Введи m (подходящие исходы) и n (все исходы) и выведи вероятность P = m / n, округлённую до 2 знаков.', st:'m = int(input())\nn = int(input())\n', tests:[['1\n4','0.25'],['3\n6','0.5'],['1\n3','0.33']], h:['Используй round(…, 2).', 'print(round(m / n, 2))'], sol:'m = int(input())\nn = int(input())\nprint(round(m / n, 2))'},
+ {lv:1, nm:'Бросаем кубик', tx:'Выведи в одну строку через пробел 5 случайных чисел от 1 до 6 (броски кубика).', st:'import random\nfor i in range(5):\n    ', tests:[['','5 случайных чисел от 1 до 6 в одной строке']], chk:o => { const a = ints(o); return a.length === 5 && a.every(x => x >= 1 && x <= 6 && Number.isInteger(x)); }, h:['random.randint(1, 6) и print(..., end=" ").', 'print(random.randint(1, 6), end=" ")'], sol:'import random\nfor i in range(5):\n    print(random.randint(1, 6), end=" ")'},
+ {lv:2, nm:'100 подбрасываний', tx:'Подбрось монету 100 раз (0 — решка, 1 — орёл) и выведи, сколько раз выпал орёл.', st:'import random\ncount = 0\n', tests:[['','число от 20 до 80 (примерно 50)']], chk:o => { const a = ints(o); return a.length === 1 && a[0] >= 20 && a[0] <= 80; }, h:['В цикле на 100 повторов: если random.randint(0, 1) == 1, увеличивай count.', 'for i in range(100):\n    if random.randint(0, 1) == 1:\n        count += 1\nprint(count)'], sol:'import random\ncount = 0\nfor i in range(100):\n    if random.randint(0, 1) == 1:\n        count += 1\nprint(count)'},
+ {lv:3, nm:'Опыт с двумя кубиками', tx:'Брось два кубика 10 000 раз и найди, какая доля бросков дала в сумме 7. Выведи результат, округлённый до 2 знаков (теоретически это 1/6 ≈ 0.17).', st:'import random\ncount = 0\n', tests:[['','число около 0.17']], chk:o => { const a = ints(o); return a.length === 1 && a[0] >= 0.13 && a[0] <= 0.21; }, h:['В цикле на 10 000 повторов сложи два randint(1, 6) и проверь, равна ли сумма 7.', 'for i in range(10000):\n    if random.randint(1, 6) + random.randint(1, 6) == 7:\n        count += 1\nprint(round(count / 10000, 2))'], sol:'import random\ncount = 0\nfor i in range(10000):\n    if random.randint(1, 6) + random.randint(1, 6) == 7:\n        count += 1\nprint(round(count / 10000, 2))'}]},
+
+{id:'mix', name:'Логика в программах', theory:`<h2>Логика в программах: условия и циклы</h2>
+<p>Логические операции — основа любой программы. Они стоят в условиях <code>if</code> и <code>while</code> и решают, что программа сделает дальше.</p>
+${pre(L('for n in range(1, 16):', '    if n % 3 == 0 or n % 5 == 0:', '        print(n, end=" ")    # 3 5 6 9 10 12 15'))}
+${pre(L('password = input()', 'has_digit = any(ch.isdigit() for ch in password)', 'if len(password) >= 8 and has_digit:', '    print("Надёжный")'))}
+${note(['Сложное условие = несколько простых, соединённых and / or / not', 'Делимость: <code>n % k == 0</code>', 'Если условие длинное, раздели его на переменные с понятными именами', 'Проверяй условие на нескольких примерах, как таблицу истинности'])}
+${use('проверка пароля, фильтрация данных, правила игр, проверка ввода пользователя.')}`,
+tasks:[
+ {lv:1, nm:'Делится на 3 или на 5', tx:'Введи n и выведи, сколько чисел от 1 до n делятся на 3 или на 5.', st:'n = int(input())\ncount = 0\n', tests:[['15','7'],['10','5'],['2','0']], h:['Перебери числа циклом for i in range(1, n + 1) и проверь условие с or.', 'for i in range(1, n + 1):\n    if i % 3 == 0 or i % 5 == 0:\n        count += 1\nprint(count)'], sol:'n = int(input())\ncount = 0\nfor i in range(1, n + 1):\n    if i % 3 == 0 or i % 5 == 0:\n        count += 1\nprint(count)'},
+ {lv:2, nm:'Хитрый фильтр', tx:'Выведи все числа от 1 до 30, которые делятся на 2 и на 3, но НЕ делятся на 4 (каждое с новой строки).', st:'for n in range(1, 31):\n    ', tests:[['','6\n18\n30']], h:['Три условия: n % 2 == 0 and n % 3 == 0 and n % 4 != 0.', 'if n % 2 == 0 and n % 3 == 0 and n % 4 != 0:\n        print(n)'], sol:'for n in range(1, 31):\n    if n % 2 == 0 and n % 3 == 0 and n % 4 != 0:\n        print(n)'},
+ {lv:2, nm:'Существует ли треугольник', tx:'Введи три стороны (каждую на своей строке). Треугольник существует, если сумма любых двух сторон больше третьей. Выведи <code>Да</code> или <code>Нет</code>.', st:'a = int(input())\nb = int(input())\nc = int(input())\n', tests:[['3\n4\n5','Да'],['1\n2\n5','Нет'],['2\n2\n4','Нет']], h:['Нужны три условия, соединённые and.', 'if a + b > c and a + c > b and b + c > a:\n    print("Да")\nelse:\n    print("Нет")'], sol:'a = int(input())\nb = int(input())\nc = int(input())\nif a + b > c and a + c > b and b + c > a:\n    print("Да")\nelse:\n    print("Нет")'},
+ {lv:3, nm:'Надёжный пароль', tx:'Введи пароль. Выведи <code>Надёжный</code>, если в нём не меньше 8 символов И есть хотя бы одна цифра, иначе <code>Слабый</code>.', st:'p = input()\nhas_digit = False\n', tests:[['snow2026','Надёжный'],['snowflake','Слабый'],['a1','Слабый']], h:['Пройди по строке: for ch in p: если ch.isdigit(), то has_digit = True.', 'for ch in p:\n    if ch.isdigit():\n        has_digit = True\nif len(p) >= 8 and has_digit:\n    print("Надёжный")\nelse:\n    print("Слабый")'], sol:'p = input()\nhas_digit = False\nfor ch in p:\n    if ch.isdigit():\n        has_digit = True\nif len(p) >= 8 and has_digit:\n    print("Надёжный")\nelse:\n    print("Слабый")'}]},
+
+{id:'next', name:'Шаг в 3 четверть: списки', theory:`<h2>Шаг в 3 четверть: списки и random</h2>
+<p>В 3 четверти мы будем изучать <b>структуры данных</b>. Первая из них — <b>список</b> (<code>list</code>): много значений в одной переменной.</p>
+${pre(L('gifts = ["Шарик", "Звезда", "Гирлянда"]', 'print(gifts[0])        # Шарик — индексы с 0', 'print(len(gifts))      # 3', 'gifts.append("Ёлка")   # добавить в конец', 'for g in gifts:        # перебор списка', '    print(g)'))}
+${pre(L('import random', 'names = ["Аня", "Тимур", "Дана"]', 'print(random.choice(names))   # случайный элемент', 'random.shuffle(names)         # перемешать список', 'print(names)'))}
+${note(['Список: <code>[элемент1, элемент2, ...]</code>, индексы с 0', '<code>len(список)</code> — количество элементов', '<code>append(x)</code> — добавить в конец', '<code>for x in список:</code> — перебор', '<code>random.choice</code> — случайный элемент, <code>random.shuffle</code> — перемешать'])}
+${use('список учеников, оценок, товаров; рассадка учеников, случайный выбор победителя, колода карт в игре.')}`,
+tasks:[
+ {lv:1, nm:'Список подарков', tx:'Создай список <code>["Шарик", "Звезда", "Гирлянда"]</code> и выведи каждый элемент с новой строки с помощью цикла.', st:'gifts = ["Шарик", "Звезда", "Гирлянда"]\n', tests:[['','Шарик\nЗвезда\nГирлянда']], h:['for g in gifts:', 'for g in gifts:\n    print(g)'], sol:'gifts = ["Шарик", "Звезда", "Гирлянда"]\nfor g in gifts:\n    print(g)'},
+ {lv:1, nm:'Сумма списка', tx:'Дан список <code>nums = [3, 7, 2, 8]</code>. Найди сумму элементов с помощью цикла и выведи её.', st:'nums = [3, 7, 2, 8]\ns = 0\n', tests:[['','20']], h:['Перебери список и прибавляй каждый элемент к s.', 'for x in nums:\n    s += x\nprint(s)'], sol:'nums = [3, 7, 2, 8]\ns = 0\nfor x in nums:\n    s += x\nprint(s)'},
+ {lv:2, nm:'Слова в список', tx:'Введи строку из нескольких слов. Преврати её в список с помощью <code>split()</code> и выведи количество слов и первое слово через пробел.', st:'words = input().split()\n', tests:[['с новым годом','3 с'],['ура','1 ура']], h:['Количество — len(words), первое слово — words[0].', 'print(len(words), words[0])'], sol:'words = input().split()\nprint(len(words), words[0])'},
+ {lv:2, nm:'Только чётные', tx:'Введи n, затем n чисел (каждое на своей строке). Добавь в список только чётные числа и выведи список.', st:'n = int(input())\nevens = []\n', tests:[['4\n1\n2\n3\n4','[2, 4]'],['3\n5\n7\n8','[8]']], h:['В цикле вводи x; если x % 2 == 0, то evens.append(x).', 'for i in range(n):\n    x = int(input())\n    if x % 2 == 0:\n        evens.append(x)\nprint(evens)'], sol:'n = int(input())\nevens = []\nfor i in range(n):\n    x = int(input())\n    if x % 2 == 0:\n        evens.append(x)\nprint(evens)'},
+ {lv:2, nm:'Кто дежурный', tx:'Дан список <code>["Аня", "Тимур", "Дана", "Ерлан"]</code>. Выбери и выведи случайного дежурного.', st:'import random\nnames = ["Аня", "Тимур", "Дана", "Ерлан"]\n', tests:[['','одно имя из списка']], chk:o => ['Аня','Тимур','Дана','Ерлан'].includes(o.trim()), h:['Нужна функция random.choice.', 'print(random.choice(names))'], sol:'import random\nnames = ["Аня", "Тимур", "Дана", "Ерлан"]\nprint(random.choice(names))'},
+ {lv:3, nm:'Случайная рассадка', tx:'Перемешай список <code>["Аня", "Тимур", "Дана", "Ерлан"]</code> и выведи рассадку в виде <code>Место 1: Имя</code> … <code>Место 4: Имя</code>. Каждое имя — ровно один раз.', st:'import random\nnames = ["Аня", "Тимур", "Дана", "Ерлан"]\n', tests:[['','4 строки «Место N: Имя», каждое имя один раз']], chk:o => { const l = o.trim().split('\n'); if (l.length !== 4) return false; const got = l.map((s, i) => { const m = s.match(/^Место (\d): (.+)$/); return m && +m[1] === i + 1 ? m[2] : null; }); return got.every(Boolean) && [...got].sort().join() === ['Аня','Дана','Ерлан','Тимур'].sort().join(); }, h:['Сначала random.shuffle(names), затем цикл по индексам.', 'random.shuffle(names)\nfor i in range(len(names)):\n    print(f"Место {i + 1}: {names[i]}")'], sol:'import random\nnames = ["Аня", "Тимур", "Дана", "Ерлан"]\nrandom.shuffle(names)\nfor i in range(len(names)):\n    print(f"Место {i + 1}: {names[i]}")'}]}
+];
+
+const ALL = []; T.forEach(t => t.tasks.forEach((k, i) => { k.id = t.id + i; k.topic = t.id; ALL.push(k); }));
+
+/* ===================== state ===================== */
+let st = {done: {}, code: {}, cur: 'ops', name: '', cls: ''};
+try { const s = JSON.parse(localStorage.getItem('py9ny') || 'null'); if (s && s.done) st = Object.assign(st, s); } catch(e) {}
+if (!T.some(t => t.id === st.cur)) st.cur = T[0].id;
+const keep = () => { try { localStorage.setItem('py9ny', JSON.stringify(st)); } catch(e) {} };
+window.claude?.hot?.snapshot?.(() => st);
+let filt = 0;
+$('sname').value = st.name; $('sclass').value = st.cls;
+$('sname').addEventListener('input', e => { st.name = e.target.value; keep(); });
+$('sclass').addEventListener('input', e => { st.cls = e.target.value; keep(); });
+
+function paintScore(){
+  const n = Object.keys(st.done).length;
+  $('score').textContent = `${n} / ${ALL.length} ★`;
+  $('barfill').style.width = n / ALL.length * 100 + '%';
+  $('topics').innerHTML = T.map(t => { const d = t.tasks.filter(k => st.done[k.id]).length; return `<button data-t="${t.id}" class="${t.id === st.cur ? 'on' : ''}">${esc(t.name)}<small>${d}/${t.tasks.length}</small></button>`; }).join('');
+}
+$('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.cur = b.dataset.t; keep(); render(); window.scrollTo({top: $('theory').offsetTop - 10, behavior: 'smooth'}); } });
+$('filters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filt = +b.dataset.f; document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b)); renderTasks(); });
+
+function render(){
+  const t = T.find(x => x.id === st.cur);
+  $('theory').innerHTML = t.theory;
+  renderTasks(); paintScore();
+}
+function renderTasks(){
+  const t = T.find(x => x.id === st.cur), idx = T.indexOf(t);
+  const list = t.tasks.filter(k => !filt || k.lv === filt);
+  $('tasks').innerHTML = (list.length ? list.map(k => taskHtml(k)).join('') : '<p class="card">В этой теме нет задач такого уровня — выбери другой фильтр.</p>') +
+    `<div class="navrow">${idx > 0 ? `<button data-go="${T[idx-1].id}">← ${esc(T[idx-1].name)}</button>` : '<span></span>'}${idx < T.length - 1 ? `<button class="go" data-go="${T[idx+1].id}">${esc(T[idx+1].name)} →</button>` : ''}</div>`;
+}
+function taskHtml(k){
+  const stars = '⭐'.repeat(k.lv), done = st.done[k.id] ? ' done' : '';
+  const n = ALL.indexOf(k) + 1;
+  if (k.mc) return `<details class="card task${done}" data-k="${k.id}"><summary><span class="nm">${n}. ${esc(k.nm)}</span><span class="lv">${stars}</span></summary>
+    <p class="txt">${k.tx}</p>${k.code ? pre(k.code) : ""}<div class="opts">${k.opts.map((o, i) => `<button data-o="${i}">${esc(o)}</button>`).join('')}</div>
+    <div class="row"><button data-act="h1">Подсказка 1</button><button data-act="h2">Подсказка 2</button></div><div class="hints"></div><div class="out" hidden></div></details>`;
+  const ex = k.tests[0][0] ? `<div class="inp">Входные данные для запуска (каждое значение — с новой строки):<textarea class="ii" spellcheck="false" aria-label="Входные данные">${esc(k.tests[0][0])}</textarea></div>` : '';
+  return `<details class="card task${done}" data-k="${k.id}"><summary><span class="nm">${n}. ${esc(k.nm)}</span><span class="lv">${stars}</span></summary>
+    <p class="txt">${k.tx}</p>
+    <textarea class="code" spellcheck="false" aria-label="Код задачи ${n}">${esc(st.code[k.id] ?? k.st)}</textarea>${ex}
+    <div class="row"><button data-act="run">▶ Запустить</button><button class="go" data-act="check">✔ Проверить</button><button data-act="h1">Подсказка 1</button><button data-act="h2">Подсказка 2</button><button data-act="sol">Решение</button><button data-act="reset">Сначала</button></div>
+    <div class="hints"></div><div class="out">Нажми «Запустить», чтобы увидеть результат, или «Проверить», чтобы проверить на тестах.</div></details>`;
+}
+
+/* ===================== python runner ===================== */
+let busy = false;
+function friendly(msg){
+  const line = (msg.match(/on line (\d+)/) || [])[1], at = line ? ` (строка ${line})` : '';
+  const R = [[/NameError: name '(.+?)'/, m => `Python не знает имя «${m[1]}»${at}. Проверь опечатки и создана ли такая переменная или функция.`],
+    [/IndentationError|unindent|expected an indented block/i, () => `Ошибка отступов${at}. Внутри for, while, if и def строки начинаются с 4 пробелов.`],
+    [/SyntaxError|ParseError|bad input/, () => `Ошибка в записи кода${at}. Проверь двоеточия «:», скобки и кавычки.`],
+    [/TypeError/, () => `Ошибка типов${at}: смешались строка и число. Используй int() или str().`],
+    [/ValueError/, () => `Неверное значение${at}. Например, int() получил не число.`],
+    [/IndexError/, () => `Индекс вне строки или списка${at}. Помни: индексы начинаются с 0.`],
+    [/ZeroDivisionError/, () => `Деление на ноль${at}.`],
+    [/EOFError|input/, () => `Программа просит больше входных данных, чем дано${at}. Добавь значения в поле «Входные данные».`],
+    [/TimeLimit|too long|execution limit/i, () => 'Программа работает слишком долго — возможно, бесконечный цикл. Проверь, меняется ли переменная в условии while.']];
+  for (const [re, f] of R) { const m = msg.match(re); if (m) return f(m); }
+  return msg;
+}
+async function runPy(code, inputText){
+  const lines = inputText === '' ? [] : inputText.split('\n'); let li = 0, out = '';
+  Sk.inBrowser = false;
+  Sk.configure({ output: t => { out += t; }, read: x => { if (FILES[x] !== undefined) return FILES[x]; if (Sk.builtinFiles === undefined || Sk.builtinFiles.files[x] === undefined) throw "Нет файла: '" + x + "'"; return Sk.builtinFiles.files[x]; },
+    __future__: Sk.python3, execLimit: 4000, inputfunTakesPrompt: true, inputfun: () => { if (li >= lines.length) throw new Sk.builtin.EOFError('input'); return lines[li++]; } });
+  try { await Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, code, true)); return {out}; }
+  catch (e) { return {out, err: e.toString()}; }
+}
+const norm = s => s.replace(/\r/g, '').split('\n').map(l => l.replace(/\s+$/, '')).join('\n').replace(/\n+$/, '');
+
+/* ===================== task interactions ===================== */
+$('tasks').addEventListener('input', e => { if (e.target.classList.contains('code')) { const k = e.target.closest('.task').dataset.k; st.code[k] = e.target.value; keep(); } });
+$('tasks').addEventListener('keydown', e => { if (e.key === 'Tab' && !e.shiftKey && e.target.classList.contains('code')) { e.preventDefault(); const ta = e.target, s = ta.selectionStart; ta.setRangeText('    ', s, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input', {bubbles: true})); } });
+$('tasks').addEventListener('click', async e => {
+  const g = e.target.closest('[data-go]'); if (g) { st.cur = g.dataset.go; keep(); render(); window.scrollTo({top: $('theory').offsetTop - 10, behavior: 'smooth'}); return; }
+  const card = e.target.closest('.task'); if (!card) return;
+  const k = ALL.find(x => x.id === card.dataset.k), out = card.querySelector('.out'), hints = card.querySelector('.hints');
+  const o = e.target.closest('[data-o]');
+  if (o && k.mc) {
+    card.querySelectorAll('[data-o]').forEach(b => b.classList.remove('right', 'wrong'));
+    out.hidden = false;
+    if (+o.dataset.o === k.right) { o.classList.add('right'); out.className = 'out good'; out.textContent = 'Верно! ' + k.h[1]; win(k, card); }
+    else { o.classList.add('wrong'); out.className = 'out err'; out.textContent = 'Не совсем. Сделай таблицу трассировки и попробуй ещё раз.'; }
+    return;
+  }
+  const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return;
+  if (act === 'h1' || act === 'h2') { const i = act === 'h1' ? 0 : 1; hints.insertAdjacentHTML('beforeend', `<div class="hint"><b>Подсказка ${i + 1}:</b> ${i ? pre(k.h[1]) : esc(k.h[0])}</div>`); e.target.disabled = true; return; }
+  const ta = card.querySelector('textarea.code');
+  if (act === 'sol') { hints.insertAdjacentHTML('beforeend', `<div class="hint"><b>Решение</b> (разбери его и напиши сам, не копируя):${pre(k.sol)}</div>`); e.target.disabled = true; return; }
+  if (act === 'reset') { ta.value = k.st; delete st.code[k.id]; keep(); out.className = 'out'; out.textContent = 'Код вернулся к началу.'; return; }
+  if (typeof Sk === 'undefined') { out.textContent = 'Python ещё загружается, подожди пару секунд…'; return; }
+  if (busy) return; busy = true;
+  out.className = 'out'; out.textContent = 'Выполняю…';
+  if (act === 'run') {
+    const ii = card.querySelector('.ii'); const r = await runPy(ta.value, ii ? ii.value : '');
+    out.className = 'out' + (r.err ? ' err' : ''); out.textContent = (r.out || '') + (r.err ? (r.out ? '\n' : '') + 'Ошибка: ' + friendly(r.err) : (r.out ? '' : '(программа ничего не вывела)'));
+  } else {
+    let pass = 0, report = '';
+    for (const [inp, exp] of k.tests) {
+      const r = await runPy(ta.value, inp);
+      if (r.err) { report = `Ошибка при запуске${inp ? ' с входными данными «' + inp.replace(/\n/g, ', ') + '»' : ''}:\n${friendly(r.err)}`; break; }
+      if (k.chk ? k.chk(norm(r.out)) : norm(r.out) === norm(exp)) pass++;
+      else { report = `Тест ${pass + 1} не пройден.${inp ? '\nВход: ' + inp.replace(/\n/g, ', ') : ''}\nОжидалось:\n${exp}\nУ тебя получилось:\n${norm(r.out) || '(пусто)'}`; break; }
+    }
+    if (pass === k.tests.length) { out.className = 'out good'; out.textContent = `Все тесты пройдены (${pass}/${k.tests.length})! Отличная работа.`; win(k, card); }
+    else { out.className = 'out err'; out.textContent = report + '\n\nНе получается? Открой подсказку.'; }
+  }
+  busy = false;
+});
+
+/* ===================== reward ===================== */
+let actx = null;
+function jingle(){ try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); let t = actx.currentTime + .02; [784, 659, 784, 1047].forEach(f => { const o = actx.createOscillator(), g = actx.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.22, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .2); o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .22); t += .12; }); } catch(e) {} }
+function toast(msg){ $('tmsg').textContent = msg; $('toast').classList.add('on'); setTimeout(() => $('toast').classList.remove('on'), 1900); }
+function win(k, card){
+  const fresh = !st.done[k.id]; st.done[k.id] = 1; keep(); card.classList.add('done'); paintScore();
+  jingle(); const n = Object.keys(st.done).length;
+  toast(fresh ? (n === ALL.length ? 'Все 50 задач решены! Ты чемпион!' : `+1 ★  Решено ${n} из ${ALL.length}`) : 'Снова верно!');
+}
+$('copyres').addEventListener('click', async () => {
+  const lines = T.map(t => `${t.name}: ${t.tasks.filter(k => st.done[k.id]).length}/${t.tasks.length}`);
+  const txt = `Тренажёр «Логика и Python», 9 класс\nУченик: ${st.name || '—'} ${st.cls || ''}\nРешено задач: ${Object.keys(st.done).length} из ${ALL.length}\n${lines.join('\n')}\nДата: ${new Date().toLocaleDateString('ru-RU')}`;
+  try { await navigator.clipboard.writeText(txt); toast('Результат скопирован — отправь его учителю'); } catch(e) { toast('Не удалось скопировать'); }
+});
+
+/* ===================== decor: garland + snow ===================== */
+const cols = ['#ff4d5a', '#ffd166', '#59c3ff', '#59e39a', '#ff8fd0'];
+$('garland').innerHTML = Array.from({length: 40}, (_, i) => `<span style="left:${i * 2.5 + 1}%;background:${cols[i % 5]};animation-delay:${(i % 5) * .3}s;box-shadow:0 0 10px ${cols[i % 5]}"></span>`).join('');
+const cv = $('snow'), cx = cv.getContext('2d'); let fl = [];
+function size(){ cv.width = innerWidth; cv.height = innerHeight; fl = Array.from({length: Math.min(90, innerWidth / 14)}, () => ({x: Math.random() * cv.width, y: Math.random() * cv.height, r: 1 + Math.random() * 2.5, s: .3 + Math.random() * .8})); }
+size(); addEventListener('resize', size);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) (function tick(){ cx.clearRect(0, 0, cv.width, cv.height); cx.fillStyle = 'rgba(255,255,255,.7)'; for (const f of fl) { f.y += f.s; f.x += Math.sin(f.y / 40) * .3; if (f.y > cv.height) { f.y = -5; f.x = Math.random() * cv.width; } cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill(); } requestAnimationFrame(tick); })();
+
+render();
+}
+</script>
+</body>
+</html>
